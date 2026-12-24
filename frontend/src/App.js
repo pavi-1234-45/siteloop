@@ -517,10 +517,23 @@ export default function App() {
     notify('Defect DEF-01 marked RESOLVED and ready for verification.');
   };
 
-  const handleRunAI = () => {
-    const res = runMockAI(aiNote);
-    setAiDraft(res);
-    notify('SiteChain AI generated structured draft (Mock Provider, zero external calls).');
+  const handleRunAI = async () => {
+    try {
+      const apiBase = process.env.REACT_APP_API_URL || 'http://localhost:8000';
+      const resp = await fetch(`${apiBase}/api/v1/ai/parse-daily-note`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ note: aiNote }),
+      });
+      if (!resp.ok) throw new Error('Backend unavailable');
+      const res = await resp.json();
+      setAiDraft(res);
+      notify(`SiteChain AI generated structured draft (${res.provider || 'FastAPI + HuggingFace'}).`);
+    } catch {
+      const res = runMockAI(aiNote);
+      setAiDraft(res);
+      notify('SiteChain AI generated structured draft (Mock Provider, zero external calls).');
+    }
   };
 
   const currentProfile = ROLE_PROFILES[role] || ROLE_PROFILES.MANAGER;
