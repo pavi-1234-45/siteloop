@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "root": "/home/gopikrishna/Documents/construciton automation",
+  "embeddings": "hash",
+  "chunkMode": "symbols",
+  "files": {
+    ".andromity/crons.json": {
+      "mtimeMs": 1798119926664.6008,
+      "size": 2330,
+      "chunkIds": [
+        "6304e29ba3c1e972"
+      ]
+    }
+  },
+  "createdAt": 1798119928032
+}
